@@ -1,0 +1,381 @@
+/* =========================================
+   INSIGHTS PAGE
+========================================= */
+
+.dashboard{
+  padding:40px 7%;
+  position:relative;
+  overflow:hidden;
+  min-height:100vh;
+}
+
+/* BACKGROUND BLOBS */
+
+.insights-page.dashboard::before,
+.insights-page.dashboard::after {
+  content: "";
+  position: absolute;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.insight-hero{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:60px;
+  margin-bottom:70px;
+  position:relative;
+  z-index:2;
+}
+
+.hero-left{
+  flex:1;
+}
+
+.small-tag{
+  color:#06b6d4;
+  font-weight:600;
+  margin-bottom:15px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-size:14px;
+}
+
+.hero-left h1{
+  font-size:68px;
+  line-height:1.1;
+  color:#111827;
+  margin-bottom:20px;
+  font-weight:700;
+}
+
+.hero-left span{
+  color:#06b6d4;
+}
+
+.hero-desc{
+  color:#4b5563;
+  line-height:1.9;
+  font-size:18px;
+  max-width:550px;
+  margin-bottom:35px;
+}
+
+.hero-right{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.hero-right img{
+  width:350px;
+
+  filter:
+    drop-shadow(
+      0 20px 40px rgba(0,0,0,0.12)
+    );
+
+  animation:floatImage 4s ease-in-out infinite;
+}
+
+@keyframes floatImage{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+/* =========================================
+   ANALYTICS LAYOUT
+========================================= */
+
+.insight-layout{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:25px;
+  margin-bottom:40px;
+  position:relative;
+  z-index:2;
+}
+
+/* =========================================
+   BIG SCORE SECTION
+========================================= */
+
+.score-section{
+  background:
+    rgba(255,255,255,0.72);
+
+  backdrop-filter:blur(20px);
+
+  border-radius:35px;
+
+  padding:45px;
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.06);
+
+  text-align:center;
+
+  transition:0.3s ease;
+}
+
+.score-section:hover{
+  transform:translateY(-5px);
+}
+
+.score-section h2{
+  color:#111827;
+  font-size:32px;
+  margin-bottom:30px;
+}
+
+.score-circle{
+  width:230px;
+  margin:auto;
+}
+
+.score-section p{
+  margin-top:25px;
+  color:#4b5563;
+  line-height:1.8;
+  font-size:16px;
+}
+
+/* =========================================
+   SIDE INSIGHTS
+========================================= */
+
+.side-insights{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.mini-insight{
+  background:
+    rgba(255,255,255,0.72);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:30px;
+
+  padding:30px;
+
+  min-height:120px;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+
+  transition:0.3s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.05);
+}
+
+.mini-insight:hover{
+  transform:
+    translateY(-5px);
+
+  box-shadow:
+    0 14px 35px rgba(0,0,0,0.08);
+}
+
+.mini-insight h3{
+  color:#6b7280;
+  margin-bottom:12px;
+  font-size:15px;
+  font-weight:500;
+}
+
+.mini-insight p{
+  font-size:34px;
+  color:#111827;
+  font-weight:700;
+}
+
+/* =========================================
+   AI TOP SECTION
+========================================= */
+
+.ai-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  flex-wrap:wrap;
+
+  position:relative;
+  z-index:2;
+}
+
+/* =========================================
+   AI RESULT
+========================================= */
+
+.ai-result-box{
+  margin-top:18px;
+   margin-bottom: 22px;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(18px);
+  border-radius: 35px;
+  padding: 35px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 2;
+}
+
+.ai-result-box h2{
+  color:#111827;
+  margin-bottom:15px;
+}
+
+.ai-result-box p{
+  color:#374151;
+  line-height:1.9;
+  white-space:pre-line;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes fadeUp{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* =========================================
+   CHARTS
+========================================= */
+
+.chart-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  margin-top:45px;
+  position:relative;
+  z-index:2;
+}
+
+.chart-box{
+  background:
+    rgba(255,255,255,0.72);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:35px;
+
+  padding:25px;
+
+  height:380px;
+
+  box-shadow:
+    0 10px 35px rgba(0,0,0,0.06);
+
+  transition:0.3s ease;
+}
+
+.chart-box:hover{
+  transform:translateY(-5px);
+}
+
+/* =========================================
+   CIRCULAR PROGRESSBAR
+========================================= */
+
+.CircularProgressbar-text{
+  font-size:18px;
+  font-weight:700;
+}
+
+/* =========================================
+   TOOLTIP
+========================================= */
+
+.recharts-tooltip-wrapper{
+  border-radius:20px;
+}
+
+/* =========================================
+   BUTTON ENHANCEMENT
+========================================= */
+
+button{
+  transition:0.3s ease !important;
+}
+
+button:hover{
+  transform:translateY(-3px);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media(max-width:900px){
+
+  .insight-hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-left h1{
+    font-size:48px;
+  }
+
+  .hero-right img{
+    width:250px;
+  }
+
+  .insight-layout{
+    grid-template-columns:1fr;
+  }
+
+  .chart-section{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard{
+    padding:30px 5%;
+  }
+}
+
+@media(max-width:600px){
+
+  .hero-left h1{
+    font-size:38px;
+  }
+
+  .score-section h2,
+  .ai-section h2{
+    font-size:26px;
+  }
+
+  .mini-insight p{
+    font-size:28px;
+  }
+
+  .chart-box{
+    height:320px;
+  }
+}

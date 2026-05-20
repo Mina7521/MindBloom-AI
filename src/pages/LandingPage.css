@@ -1,0 +1,59 @@
+/* FULL SCREEN CENTER */
+.landing-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* CARD */
+.landing-card {
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* IMAGE */
+.landing-image {
+  width: 180px;
+  margin-bottom: 20px;
+}
+
+/* TEXT */
+.desc {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.subtext {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* BUTTONS */
+.btn-group {
+  margin-top: 25px;
+  display: flex;
+  gap: 12px;
+}
+
+/* FADE IN ANIMATION */
+.fade-in {
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

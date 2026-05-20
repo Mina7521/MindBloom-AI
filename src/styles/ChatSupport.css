@@ -1,0 +1,114 @@
+/* =========================
+   CHAT UI (UPDATED ONLY)
+   keeps your original theme
+========================= */
+
+/* chat container */
+
+.chat-container {
+  height: 400px;
+  overflow-y: auto;
+  background: white; /* kept original */
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+/* messages */
+.message-row {
+  display: flex;
+  margin: 12px 0;
+}
+
+.user-row {
+  justify-content: flex-end;
+}
+
+.bot-row {
+  justify-content: flex-start;
+}
+
+/* USER BUBBLE (more Gen Z glow) */
+.user-message {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  padding: 14px 18px;
+  border-radius: 20px 20px 0px 20px;
+  max-width: 70%;
+  box-shadow: 0 6px 18px rgba(168,85,247,0.25);
+  animation: pop 0.2s ease;
+}
+
+/* BOT BUBBLE (soft glass look) */
+.bot-message {
+  background: #ffffff;
+  border: 1px solid #eee;
+  padding: 14px 18px;
+  border-radius: 20px 20px 20px 0px;
+  max-width: 70%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+  animation: pop 0.2s ease;
+}
+
+/* typing indicator */
+.bot-message:empty {
+  display: none;
+}
+
+/* input area */
+.chat-input-area {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 16px;
+  border-radius: 30px;
+  border: none;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* send button */
+.chat-input-area button {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border: none;
+  color: white;
+  padding: 14px 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 6px 15px rgba(168,85,247,0.25);
+}
+
+.chat-input-area button:hover {
+  transform: scale(1.1);
+}
+
+/* smooth pop animation */
+@keyframes pop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* scrollbar */
+.chat-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-container::-webkit-scrollbar-thumb {
+  background: #a855f7;
+  border-radius: 10px;
+}

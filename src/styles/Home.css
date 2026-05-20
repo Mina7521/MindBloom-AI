@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fdfbff, #f3e8ff, #e0f2fe);
+  min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h2 {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+.nav-links a {
+  text-decoration: none;
+  margin: 0 15px;
+  color: #333;
+  font-weight: 500;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 8%;
+  min-height: 90vh;
+}
+
+.hero-left h1 {
+  font-size: 55px;
+  color: #1e1e1e;
+  line-height: 1.2;
+}
+
+.hero-left p {
+  margin: 20px 0;
+  color: #555;
+  font-size: 18px;
+}
+
+.hero img {
+  width: 450px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+  box-shadow: 0px 6px 20px rgba(168,85,247,0.3);
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(20px);
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0px 8px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* =========================
+   QUOTE SECTION
+========================= */
+
+.quote-day-section {
+  padding: 40px 8%;
+}
+
+.quote-day-card {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.fade-quote {
+  animation: fadeSlide 0.8s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   FEATURES SECTION (FIXED)
+========================= */
+
+/* =========================
+   FEATURES SECTION
+========================= */
+
+.features {
+  padding: 60px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feature-title {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #111827;
+}
+
+/* LIST */
+.feature-list {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  width: 100%;
+
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(18px);
+
+  padding: 22px 24px;
+  border-radius: 25px;
+
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+  transition: 0.3s ease;
+}
+
+.feature-row:hover {
+  transform: translateY(-5px);
+}
+
+/* IMAGE BOX */
+.feature-img {
+  width: 90px;
+  height: 90px;
+
+  min-width: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+  background: #f8fafc;
+
+  overflow: hidden;
+}
+
+/* FIXED IMAGE SIZE */
+.feature-img img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* TEXT */
+.feature-text {
+  flex: 1;
+}
+
+.feature-text h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+.feature-text p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+  .feature-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .feature-img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .feature-img img {
+    width: 45px;
+    height: 45px;
+  }
+}
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  background: #ffffff;
+  padding: 40px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.footer h3 {
+  color: #7c3aed;
+}
+
+/* =========================
+   HERO RESPONSIVE
+========================= */
+
+@media(max-width:768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero img {
+    width: 300px;
+    margin-top: 30px;
+  }
+}
+
+/* =========================
+   FEATURE MOBILE FIX
+========================= */
+
+@media(max-width:768px) {
+  .feature-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .feature-img {
+    width: 70px;
+    height: 70px;
+  }
+}
