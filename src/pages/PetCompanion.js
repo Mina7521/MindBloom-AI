@@ -22,42 +22,66 @@ function PetCompanion() {
       id: "bunny",
       name: "Bunny",
       image:
-        "https://cdn-icons-png.flaticon.com/512/616/616408.png"
+        "https://cdn-icons-png.flaticon.com/512/616/616408.png",
+      food: "🥕",
+      foodName: "Carrots",
+      gameItem: "🥕",
+      gameText: "Catch the carrots"
     },
 
     {
       id: "cat",
       name: "Cat",
       image:
-        "https://cdn-icons-png.flaticon.com/512/616/616430.png"
+        "https://cdn-icons-png.flaticon.com/512/616/616430.png",
+      food: "🐟",
+      foodName: "Fish",
+      gameItem: "🐟",
+      gameText: "Catch the fish"
     },
 
     {
       id: "panda",
       name: "Panda",
       image:
-        "https://cdn-icons-png.flaticon.com/128/8372/8372297.png"
+        "https://cdn-icons-png.flaticon.com/128/8372/8372297.png",
+      food: "🎋",
+      foodName: "Bamboo",
+      gameItem: "🎋",
+      gameText: "Collect bamboo sticks"
     },
 
     {
       id: "fox",
       name: "Fox",
       image:
-        "https://cdn-icons-png.flaticon.com/128/616/616519.png"
+        "https://cdn-icons-png.flaticon.com/128/616/616519.png",
+      food: "🍗",
+      foodName: "Chicken",
+      gameItem: "🍗",
+      gameText: "Catch the chicken"
     },
 
     {
       id: "penguin",
       name: "Penguin",
       image:
-        "https://cdn-icons-png.flaticon.com/128/826/826912.png"
+        "https://cdn-icons-png.flaticon.com/128/826/826912.png",
+      food: "🦐",
+      foodName: "Shrimp",
+      gameItem: "🦐",
+      gameText: "Catch the shrimp"
     },
 
     {
       id: "plant",
       name: "Plant Buddy",
       image:
-        "https://cdn-icons-png.flaticon.com/512/628/628324.png"
+        "https://cdn-icons-png.flaticon.com/512/628/628324.png",
+      food: "💧",
+      foodName: "Water",
+      gameItem: "💧",
+      gameText: "Collect water drops"
     }
   ];
 
@@ -65,7 +89,8 @@ function PetCompanion() {
   const [selectedPet, setSelectedPet] =
     useState(null);
 
-  const [coins, setCoins] = useState(0);
+  const [coins, setCoins] =
+    useState(0);
 
   const [dayStreak, setDayStreak] =
     useState(1);
@@ -77,6 +102,27 @@ function PetCompanion() {
     useState(
       "Take care of your companion 🌸"
     );
+
+  // FEED SYSTEM
+  const [feedCount, setFeedCount] =
+    useState(0);
+
+  const [lastFeedDate, setLastFeedDate] =
+    useState("");
+
+  // FEED TIMER
+  const [feedTimer, setFeedTimer] =
+    useState(0);
+
+  const [canFeed, setCanFeed] =
+    useState(true);
+
+  const [nextFeedTime, setNextFeedTime] =
+    useState(null);
+
+  // PET EATING
+  const [isEating, setIsEating] =
+    useState(false);
 
   // GAME
   const [gameMode, setGameMode] =
@@ -101,9 +147,13 @@ function PetCompanion() {
 
     if (savedPet) {
 
-      setSelectedPet(savedPet.selectedPet);
+      setSelectedPet(
+        savedPet.selectedPet
+      );
 
-      setCoins(savedPet.coins || 0);
+      setCoins(
+        savedPet.coins || 0
+      );
 
       setDayStreak(
         savedPet.dayStreak || 1
@@ -111,6 +161,26 @@ function PetCompanion() {
 
       setLastVisit(
         savedPet.lastVisit || ""
+      );
+
+      setFeedCount(
+        savedPet.feedCount || 0
+      );
+
+      setLastFeedDate(
+        savedPet.lastFeedDate || ""
+      );
+
+      setFeedTimer(
+        savedPet.feedTimer || 0
+      );
+
+      setCanFeed(
+        savedPet.canFeed !== false
+      );
+
+      setNextFeedTime(
+        savedPet.nextFeedTime || null
       );
     }
 
@@ -125,7 +195,12 @@ function PetCompanion() {
         selectedPet,
         coins,
         dayStreak,
-        lastVisit
+        lastVisit,
+        feedCount,
+        lastFeedDate,
+        feedTimer,
+        canFeed,
+        nextFeedTime
       })
     );
 
@@ -134,36 +209,96 @@ function PetCompanion() {
     coins,
     dayStreak,
     lastVisit,
+    feedCount,
+    lastFeedDate,
+    feedTimer,
+    canFeed,
+    nextFeedTime,
     storageKey
   ]);
 
- useEffect(() => {
+  // DAILY SYSTEM
+  useEffect(() => {
 
-  const today =
-    new Date().toDateString();
+    const today =
+      new Date().toDateString();
 
-  if (
-    lastVisit &&
-    lastVisit !== today
-  ) {
+    // FIRST TIME
+    if (!lastVisit) {
 
-    setDayStreak((prev) => prev + 1);
+      setLastVisit(today);
 
-    setLastVisit(today);
+      setLastFeedDate(today);
 
-    setCoins((prev) => prev + 20);
+      return;
+    }
 
-    setMessage(
-      "Your companion grew today 🌸"
-    );
-  }
+    // RESET ONLY NEXT DAY
+    if (lastVisit !== today) {
 
-  // FIRST TIME USER
-  if (!lastVisit) {
-    setLastVisit(today);
-  }
+      setDayStreak((prev) => prev + 1);
 
-}, [lastVisit]);
+      setCoins((prev) => prev + 20);
+
+      setFeedCount(0);
+
+      setLastVisit(today);
+
+      setLastFeedDate(today);
+
+      setCanFeed(true);
+
+      setFeedTimer(0);
+
+      setNextFeedTime(null);
+
+      setMessage(
+        "Your companion grew today 🌸"
+      );
+    }
+
+  }, [lastVisit]);
+
+  // FEED TIMER
+  useEffect(() => {
+
+    let timer;
+
+    if (nextFeedTime) {
+
+      timer = setInterval(() => {
+
+        const now =
+          new Date().getTime();
+
+        const distance =
+          nextFeedTime - now;
+
+        // TIMER FINISHED
+        if (distance <= 0) {
+
+          setCanFeed(true);
+
+          setFeedTimer(0);
+
+          setNextFeedTime(null);
+
+          clearInterval(timer);
+
+        } else {
+
+          setCanFeed(false);
+
+          setFeedTimer(distance);
+        }
+
+      }, 1000);
+    }
+
+    return () => clearInterval(timer);
+
+  }, [nextFeedTime]);
+
   // PET SIZE
   const getPetSize = () => {
 
@@ -193,17 +328,113 @@ function PetCompanion() {
     return "Legendary companion 🌸";
   };
 
+  // FORMAT TIMER
+  const formatTime = (time) => {
+
+    const hours =
+      Math.floor(
+        time / (1000 * 60 * 60)
+      );
+
+    const minutes =
+      Math.floor(
+        (time % (1000 * 60 * 60)) /
+        (1000 * 60)
+      );
+
+    const seconds =
+      Math.floor(
+        (time % (1000 * 60)) / 1000
+      );
+
+    return `${hours}h ${minutes}m ${seconds}s`;
+  };
+
   // FEED PET
   const feedPet = () => {
 
+    const today =
+      new Date().toDateString();
+
+    // RESET NEXT DAY
+    if (
+      lastFeedDate &&
+      lastFeedDate !== today
+    ) {
+
+      setFeedCount(0);
+
+      setLastFeedDate(today);
+    }
+
+    // LIMIT
+    if (feedCount >= 5) {
+
+      setMessage(
+        `${selectedPet.name} already ate enough today 🥺`
+      );
+
+      return;
+    }
+
+    // TIMER BLOCK
+    if (!canFeed) {
+
+      setMessage(
+        `Next feeding available in ${formatTime(feedTimer)} ⏳`
+      );
+
+      return;
+    }
+
+    const updatedFeed =
+      feedCount + 1;
+
+    setFeedCount(updatedFeed);
+
+    setLastFeedDate(today);
+
     setCoins((prev) => prev + 10);
 
+    // 1 HOUR TIMER
+    const oneHourLater =
+      new Date().getTime() +
+      (60 * 60 * 1000);
+
+    setNextFeedTime(oneHourLater);
+
+    setCanFeed(false);
+
+    // SAVE IMMEDIATELY
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        selectedPet,
+        coins: coins + 10,
+        dayStreak,
+        lastVisit,
+        feedCount: updatedFeed,
+        lastFeedDate: today,
+        feedTimer,
+        canFeed: false,
+        nextFeedTime: oneHourLater
+      })
+    );
+
+    // EATING ANIMATION
+    setIsEating(true);
+
+    setTimeout(() => {
+
+      setIsEating(false);
+
+    }, 3000);
+
     const messages = [
-      "Yummy! Thank you 🍓",
-      "Your pet feels loved 💖",
-      "Nom nom nom 🌸",
-      "Your companion is happy ✨",
-      "You made your pet smile 🥺"
+      `${selectedPet.name} loved the ${selectedPet.foodName} 💖`,
+      `Yummy ${selectedPet.food} ✨`,
+      `${selectedPet.name} feels happier 🌸`,
+      `So tasty ${selectedPet.food} 🥺`
     ];
 
     const random =
@@ -214,7 +445,9 @@ function PetCompanion() {
         )
       ];
 
-    setMessage(random);
+    setMessage(
+      `${random} +10 coins 🪙`
+    );
   };
 
   // HUG PET
@@ -235,7 +468,21 @@ function PetCompanion() {
         )
       ];
 
-    setMessage(random);
+    const rewardChance =
+      Math.random();
+
+    if (rewardChance > 0.7) {
+
+      setCoins((prev) => prev + 5);
+
+      setMessage(
+        `${random} +5 bonus coins 🪙`
+      );
+
+    } else {
+
+      setMessage(random);
+    }
   };
 
   // START GAME
@@ -263,23 +510,25 @@ function PetCompanion() {
     });
   };
 
-  // FEED GAME
+  // COLLECT FOOD
   const collectFood = () => {
 
-    setGameScore((prev) => prev + 1);
+    const nextScore =
+      gameScore + 1;
 
-    setCoins((prev) => prev + 5);
+    setGameScore(nextScore);
 
     moveFood();
 
-    if (gameScore >= 7) {
+    // WIN GAME
+    if (nextScore >= 8) {
 
       setGameMode(false);
 
       setCoins((prev) => prev + 30);
 
       setMessage(
-        "Your pet had so much fun today 🎉"
+        `${selectedPet.name} had so much fun 🎉 +30 coins`
       );
     }
   };
@@ -362,11 +611,25 @@ function PetCompanion() {
                 <img
                   src={selectedPet.image}
                   alt={selectedPet.name}
-                  className="pet-image"
+                  className={`pet-image ${
+                    isEating
+                      ? "pet-eating"
+                      : ""
+                  }`}
                   style={{
                     width: `${getPetSize()}px`
                   }}
                 />
+
+                {isEating && (
+
+                  <div className="pet-food-animation">
+
+                    {selectedPet.food}
+
+                  </div>
+
+                )}
 
               </div>
 
@@ -381,18 +644,31 @@ function PetCompanion() {
                   🪙 {coins} Coins
                 </h3>
 
-              </div>
+                {feedCount >= 5 ? (
 
-              {/* TOMORROW UNLOCK */}
-              <div className="next-unlock">
+                  <p>
+                    ✅ Feeding completed for today
+                  </p>
 
-                <h3>
-                  🔒 Tomorrow Unlock
-                </h3>
+                ) : (
 
-                <p>
-                  New accessory for your pet ✨
-                </p>
+                  <p>
+                    {selectedPet.food} Feed Left:
+                    {" "}
+                    {5 - feedCount}
+                  </p>
+
+                )}
+
+                {!canFeed && (
+
+                  <p>
+                    ⏳ Next Feeding:
+                    {" "}
+                    {formatTime(feedTimer)}
+                  </p>
+
+                )}
 
               </div>
 
@@ -406,8 +682,9 @@ function PetCompanion() {
 
                 <button
                   onClick={feedPet}
+                  disabled={!canFeed}
                 >
-                  🍓 Feed Pet
+                  {selectedPet.food} Feed
                 </button>
 
                 <button
@@ -424,17 +701,17 @@ function PetCompanion() {
 
               </div>
 
-              {/* MINI GAME */}
+              {/* GAME */}
               {gameMode && (
 
                 <div className="pet-game">
 
                   <h2>
-                    Feed Your Pet 🍓
+                    {selectedPet.gameText}
                   </h2>
 
                   <p>
-                    Feed 8 strawberries
+                    Reach 8 points
                   </p>
 
                   <h3>
@@ -447,11 +724,13 @@ function PetCompanion() {
                       className="food-item"
                       onClick={collectFood}
                       style={{
-                        top: `${foodPosition.top}px`,
-                        left: `${foodPosition.left}px`
+                        top:
+                          `${foodPosition.top}px`,
+                        left:
+                          `${foodPosition.left}px`
                       }}
                     >
-                      🍓
+                      {selectedPet.gameItem}
                     </div>
 
                   </div>
